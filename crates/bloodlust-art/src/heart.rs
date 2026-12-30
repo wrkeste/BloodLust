@@ -45,6 +45,24 @@ pub fn heart(look: &Look, key: &str, label: &str, heart: Heart<'_>, size: f32) -
         .child(setting.el(look, size).absolute(0.0, 0.0))
 }
 
+const RING: Forged = forged!("olympus-ring", 192.0, 192.0);
+/// The glass inside the ring, as a part of its width.
+const WITHIN: f32 = 0.39;
+
+/// The same blood in a chained bronze ring, for the Olympus theme.
+pub fn medallion(look: &Look, key: &str, label: &str, heart: Heart<'_>, size: f32) -> El {
+    let orb = size * WITHIN;
+    let at = (size - orb) * 0.5;
+    rune::el()
+        .key(key.to_owned())
+        .size(size, size)
+        .shrink_by(0.0)
+        .role("meter")
+        .label(label.to_owned())
+        .child(ball(look, heart, orb).absolute(at, at))
+        .child(RING.el(look, size).absolute(0.0, 0.0))
+}
+
 /// The ball of glass with the blood in it, `orb` points wide, without any setting.
 pub(crate) fn ball(look: &Look, heart: Heart<'_>, orb: f32) -> El {
     let theme = &look.theme;

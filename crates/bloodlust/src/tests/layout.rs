@@ -314,6 +314,11 @@ fn everything_can_be_read_in_daywalker() {
     can_be_read_in(Palette::Daywalker);
 }
 
+#[test]
+fn everything_can_be_read_in_olympus() {
+    can_be_read_in(Palette::Olympus);
+}
+
 fn audit(window: &Runtime<State>, at: &str, wrong: &mut BTreeSet<String>) {
     for issue in window.a11y_audit() {
         let key = issue.key.unwrap_or_default();

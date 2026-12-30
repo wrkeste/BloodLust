@@ -35,7 +35,7 @@ pub use backdrop::backdrop;
 pub use blade::{Blade, BladeState, blade, mouth};
 pub use dial::{DAY, dial};
 pub use frame::{FOOT, SIDE, TOP, frame};
-pub use heart::{GLASS, Heart, heart};
+pub use heart::{GLASS, Heart, heart, medallion};
 pub use lancet::{Lancet, lancet};
 pub use object::{Thing, object};
 pub use outline::{Edge, Plate};

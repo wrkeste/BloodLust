@@ -549,6 +549,11 @@ fn tone_of(palette: Palette) -> Option<Tone> {
             edge: [1.36, 1.10, 0.60],
             blood: [1.0, 0.04, 0.05],
         }),
+        Palette::Olympus => Some(Tone {
+            iron: [1.10, 0.86, 0.66],
+            edge: [1.46, 1.08, 0.52],
+            blood: [1.0, 0.12, 0.02],
+        }),
     }
 }
 

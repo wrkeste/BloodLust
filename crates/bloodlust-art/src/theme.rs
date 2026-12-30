@@ -1,4 +1,4 @@
-//! The five themes, and what a view has to know to draw itself: [`Look`].
+//! The six themes, and what a view has to know to draw itself: [`Look`].
 //!
 //! A colour is named by what it is for and never by what it looks like. Blood is only for what is
 //! alive: progress, speed, what is chosen, the one main action.
@@ -23,15 +23,18 @@ pub enum Palette {
     MidnightMass,
     /// Parchment, ink and blood.
     Daywalker,
+    /// Charred red, hammered bronze and ember gold.
+    Olympus,
 }
 
 impl Palette {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 6] = [
         Self::Sanguine,
         Self::Nosferatu,
         Self::Carmilla,
         Self::MidnightMass,
         Self::Daywalker,
+        Self::Olympus,
     ];
 
     /// How the settings write it.
@@ -42,6 +45,7 @@ impl Palette {
             Self::Carmilla => "carmilla",
             Self::MidnightMass => "midnightMass",
             Self::Daywalker => "daywalker",
+            Self::Olympus => "olympus",
         }
     }
 
@@ -53,6 +57,7 @@ impl Palette {
             Self::Carmilla => "Carmilla",
             Self::MidnightMass => "Midnight Mass",
             Self::Daywalker => "Daywalker",
+            Self::Olympus => "Olympus",
         }
     }
 
@@ -78,6 +83,7 @@ impl Palette {
             Self::Carmilla => CARMILLA.theme(self),
             Self::MidnightMass => MIDNIGHT_MASS.theme(self),
             Self::Daywalker => DAYWALKER.theme(self),
+            Self::Olympus => OLYMPUS.theme(self),
         }
     }
 }
@@ -310,6 +316,32 @@ const DAYWALKER: Book = Book {
     stone: [0x6e_5836, 0xf7_efde],
     scrim: 0.45,
     shadow: 0.28,
+};
+
+const OLYMPUS: Book = Book {
+    ground: 0x0e_0705,
+    vault: 0x08_0403,
+    slab: 0x18_0c08,
+    ledge: 0x23_120b,
+    well: 0x05_0201,
+    ink: 0xf2_e2c4,
+    ink_soft: 0xc4_a987,
+    ink_faint: 0xa1_8a6e,
+    title: 0xff_d98a,
+    blood: 0x8c_1206,
+    blood_bright: 0xe0_3a12,
+    blood_deep: 0x40_0803,
+    on_blood: 0xff_f1d6,
+    blood_ink: 0xf2_6a3c,
+    metal: [0x1a_0d06, 0x52_2e12, 0xa3_6a2c, 0xdd_a84e, 0xff_eab0],
+    hair: 0x3a_2114,
+    line: 0x75_4a27,
+    wound: 0xff_7a5c,
+    omen: 0xf0_b13e,
+    marble: [0x07_0302, 0x4a_2c1c],
+    stone: [0x08_0201, 0x7a_2a0e],
+    scrim: 0.74,
+    shadow: 0.72,
 };
 
 impl Book {

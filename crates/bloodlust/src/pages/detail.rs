@@ -3,7 +3,7 @@
 use bloodlust_art::widgets::{
     Button, afloat, below, beside, crested, fact_of, heading, line, scrolling, uncut, words,
 };
-use bloodlust_art::{Breadth, Look, Sign, rose, space, type_};
+use bloodlust_art::{Breadth, Heart, Look, Palette, Sign, medallion, rose, space, type_};
 use bloodlust_link::protocol::{Download, Status};
 use rune::{Align, El, LocalTime};
 
@@ -111,13 +111,35 @@ fn about(state: &State, look: &Look, download: &Download) -> El {
         )
         .child(close);
     let room = space::DETAIL - 2.0 * space::PANEL;
-    let window = rose(
-        look,
-        "detail/rose",
-        "Which parts of the file are there",
-        &state.moves.slices,
-        space::ROSE.min(room),
-    );
+    // Olympus shows how much is there as blood in a medallion, the others as a rose window.
+    let olympus = state
+        .core
+        .settings
+        .as_ref()
+        .is_some_and(|settings| settings.look.theme == Palette::Olympus.key());
+    let window = if olympus {
+        let heart = Heart {
+            level: &own.share,
+            pace: &state.moves.flow.pace,
+            tide: &state.moves.tide,
+            alive: download.status == Status::Running,
+        };
+        medallion(
+            look,
+            "detail/medallion",
+            "How much of the file is there",
+            heart,
+            space::ROSE.min(room),
+        )
+    } else {
+        rose(
+            look,
+            "detail/rose",
+            "Which parts of the file are there",
+            &state.moves.slices,
+            space::ROSE.min(room),
+        )
+    };
     let share = own.percent.told(uncut("", type_::NUMBER, theme.title));
     let share = over_all().instant_changes().center().inert().child(share);
     let window = rune::row()
